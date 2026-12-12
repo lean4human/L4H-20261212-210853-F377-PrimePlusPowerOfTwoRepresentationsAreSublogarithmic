@@ -31,8 +31,8 @@
         "locator": "Summa Brasiliensis Mathematicae, volume 2, fascicle 8 (1950), printed page 115, paragraph following the proof of Theorem 1. Definition on page 113. Erdős Problems number 236.",
         "path": "README.md",
         "prior_credit": "Paul Erdős posed the sublogarithmic conjecture and proved the infinitely-often lower bound in Theorem 1, following Paul Turán’s unboundedness question. Nikolai Romanoff proved positive lower density for the representable integers and bounded the second moment of the representation count.",
-        "revision": "58e34ecac5c60ec12cf1c06684da7e80451ad4ea",
-        "sha256": "daf186605f5715203dc726a6029e83a9abdc8316e64f9ea7b06157e8d890d964"
+        "revision": "9168d267cd3fa99bf81c2e9019fa772b91a14220",
+        "sha256": "0cadc71647dc09b829444a3f68fa65cb5d8ad45c72f0dfe453ac12cb53c62648"
       },
       "state": "preparing",
       "target_digest": "79cf31be91de7ec8a9652a3eddc7f3940608c1709e3e1379df47c9867d494645"
