@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 时差截为 0。n=1 或恰等于 2^k 时差也是 0，差为 1 时同样排除。",
+      "clause": "count-en",
+      "conclusion": "每个原文数对恰对应一次成功筛选。成功筛选的每个 k 与其自然数差也恰还原一个数对。",
+      "definitions": "List.range 枚举 0 到 Nat.log2 n，filter 由 Nat.Prime 筛选唯一的候选 p，length 计算通过的条目数。",
+      "dependencies": "自然数减法、Nat.Prime、List.range 的无重复性和 Nat.log2 的范围。",
+      "hypotheses": "候选 p 为素数且满足 n=p+2^k。自然数差通过素性检查时至少为 2。",
+      "nonvacuity": "n=4 给出两个数对 (3,0) 和 (2,1)，可见多个表示都保留。",
+      "quantifiers": "对每个自然数 n 计算一次，枚举所有可能的自然数指数 k，给定 k 后至多有一个 p。",
+      "scope_and_credit": "1950 年印刷页 113 的解数定义。Romanoff 的二阶矩为相关结果。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=3 有表示 2+1，n=2 没有表示，2^k=n 的候选差 0 不会计入。",
+      "clause": "count-zh",
+      "conclusion": "中文题面的求和等式和 Lean 中的截断减法筛选给出同一个计数。",
+      "definitions": "中英文同为素数加二的幂分解的数对数。自然数差唯一确定 p，按指数计数等同于按数对计数。",
+      "dependencies": "Nat.Prime 排除 0、1，素数差还原为加法等式，且真实表示的指数不超过 Nat.log2 n。",
+      "hypotheses": "「素数」由 Nat.Prime 体现，允许素数 2。指数和被表示数均为自然数。",
+      "nonvacuity": "n=7 的两个表示 5+2 与 3+4 分别入表，表长体现重数。",
+      "quantifiers": "中文的「对每个自然数 n」逐点定义计数，(p,k) 的条件对每个被计入的数对适用。",
+      "scope_and_credit": "中文译文与 Erdős 1950 年第 113 页的定义和 Bloom 的 #236 题面一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=4 时 k=2 在枚举边界，实际差为 0，k=0 的差为 3，正常计入。",
+      "clause": "exponents-en",
+      "conclusion": "k=0 对应 2^0=1。多检查的边界项会被素性条件排除。",
+      "definitions": "索引从 0 起。对 n>0，Nat.log2 n 等于以 2 为底的对数向下取整。",
+      "dependencies": "List.range 的右端排除性质、Nat.log2 n 的取整性质、自然数的 2^0=1。",
+      "hypotheses": "可行数对中 p≥2，因此 2^k<n，特别地 k≤Nat.log2 n。",
+      "nonvacuity": "n=3 的唯一表示由 k=0 产生。",
+      "quantifiers": "指数取所有非负整数。对固定 n，List.range 所给上限已经包含全部可行 k。",
+      "scope_and_credit": "Bloom 的 #236 明示 k≥0。1950 年式 (8) 的正指数条件适用于相邻的 105 例外子问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "偶数 n 可从 k=0 得到素数 n−1。另有 k≥1 的表示时 p 必为 2。对于 105，k=0 的差是合数 104。",
+      "clause": "exponents-zh",
+      "conclusion": "在正指数计数上至多补一项，其与 ln n 的比值趋于零，完整渐近结论保持等价。",
+      "definitions": "中文「允许使用 2^0=1」与列表中首个指数 0 相符。",
+      "dependencies": "Nat.log2 与 List.range 划定有限枚举，实自然对数趋于无穷大给出有界修正量的小 o。",
+      "hypotheses": "上界只来自求和条件与 p 的素性。各个 n 无奇偶限制。",
+      "nonvacuity": "k=0 在无限多 n=p+1 上贡献一项。",
+      "quantifiers": "n、p、k 均取自然数，明确包含指数零。",
+      "scope_and_credit": "指数零服从 Bloom 的现代题面，1950 年第 115 页的小 o 命题对该约定独立。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real.log 在 n=0、1 的总定义不影响 atTop，阈值可提高到 2。",
+      "clause": "limit-en",
+      "conclusion": "目标的真值等同于 f(n)/ln n→0。其否定要求存在一个固定正比例，在任意远处有违反该界的 n。",
+      "definitions": "IsLittleO 的定义使用实数范数和 Filter.atTop。计数与 n 从 ℕ 嵌入 ℝ，n≥2 时两边的范数可去掉。",
+      "dependencies": "Mathlib 的 isLittleO_iff、eventually_atTop、Real.log_pos 与自然数在实数中的非负嵌入。",
+      "hypotheses": "只有趋于正无穷的最终性条件。无需固定余类、密度条件或可表示性条件。",
+      "nonvacuity": "每个自然数阈值有无限多后继，且此后 ln n 可取严格正值。第 113 页的下界远弱于正比例反例。",
+      "quantifiers": "每个实 ε>0 有自然数阈值 N，对每个 n≥N 都有 f(n)≤ε ln n。",
+      "scope_and_credit": "1950 年第 115 页的 Erdős 猜想与 1955 年第 6 页的比值重述。Tao 帖提供的是带日期的研究状态。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "个别 n 的值或任意有限区间的核查无法决定极限。把对数换成任一固定底大于 1 的对数只改变常数。",
+      "clause": "limit-zh",
+      "conclusion": "中文的疑问完整对应闭合命题的证明或否证，严格比例违例的无界序列可否定它。",
+      "definitions": "中文的对数约定是自然对数，Lean 使用 Real.log。小写 o 由 Asymptotics.IsLittleO 给出。",
+      "dependencies": "Real.log 的正性和换底性质、实数值计数与 IsLittleO 的最终界解释。",
+      "hypotheses": "允许任意足够大的 n，包括计数为 0 的 n 和任何奇偶性。",
+      "nonvacuity": "分母在趋向无穷的自然数尾部为正，任意自然数阈值都能继续增大。",
+      "quantifiers": "「当 n 趋于无穷大」结合中文假设意味着沿全体自然数最终成立。ε 可任意缩小，阈值可随 ε 变化。",
+      "scope_and_credit": "对应 Erdős 的精确渐近子问，归功依据 1950 年原文。1955 年的重述确认目标是比值趋于零。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "228d481e7d2e9ac680c18540a15721325b119ad9fd36c48df0b0e035d579ba6e",
+  "repository": "lean4human/L4H-20261212-210853-F377-PrimePlusPowerOfTwoRepresentationsAreSublogarithmic",
+  "reviewer_operation": "site-review-UOVDOV7Hgj02yOgi4kx69MqMa7fi0_41cQYAEhxyTXA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结坐标。管理详情的 revision=3 与审核坐标相同。README 与 Target.lean 对应 sourceRevision 9168d267cd3fa99bf81c2e9019fa772b91a14220。Target.lean 的 SHA-256 与登记摘要相同。中英文题名、题面、假设、来源和归功逐项与管理详情核对。两种题名及标签对应数论中的逐点渐近猜想。https://github.com/lean4human/L4H-20261212-210853-F377-PrimePlusPowerOfTwoRepresentationsAreSublogarithmic/blob/9168d267cd3fa99bf81c2e9019fa772b91a14220/README.md\n\n根来源与完整性。核读《On integers of the form 2ᵏ+p and some related problems》1950 年第 2 卷第 8 分册印刷页 113–123。第 113 页定义解数并给出定理 1、2。第 115 页定理 1 证明后的首句单独提出 E236，随后式 (8) 对 105 的讨论明确只及正指数。若原计数也采用正指数，冻结定义只增加指示项 1_{n−1 为素数}，其除以 ln n 趋于零，因此两种表述的真假一致。有限点或密度例外都无法替代逐点最终界。书面原文无此子问的完整证明或否证，登记 kind=open-question、form=conjecture 合适。https://renyi.hu/~p_erdos/1950-07.pdf#page=2 https://renyi.hu/~p_erdos/1950-07.pdf#page=4\n\n书目第 1、2 条。第 1 条是 Paul Erdős 1950 年最早核实到的明确提问，original-conjecture、origin 及 PDF 页码正确。第 2 条作普通背景，所引定理 1 证明了无界及无穷多个 n 上 f(n)>c log log n，定理 2 证明每个固定阶的平均矩有界。下界与小 o 猜想相容，矩界控制平均，不能排除稀疏反例。第 113 页脚注 (2) 所记 Turán 私信的归功限于无界性问题。该页式 (1) 和 1977 年第 50 页支持 Romanoff 的正下密度和二阶矩归功。https://renyi.hu/~p_erdos/1950-07.pdf#page=2 https://doi.org/10.1007/BF01449161\n\n书目第 3、4、5 条。1955 年第 6 页明确重述 f(n)/log n→0。1961 年印刷页 230 第一部分第 14 条回顾下界和 105 例外，随后的序列推广另论。1977 年《Problems and results on combinatorial number theory III》第 3 节末段（印刷页 50、PDF 第 8 页）回顾下界和未决比较，还分别讨论密度、105 与平方自由数。1977 年扫描的 o 字形可与大写 O 或数字 0 混淆，采用 1950 年清晰的小写 o 与 1955 年明确的比值极限固定原题。三条以普通背景保留适当。https://users.renyi.hu/~p_erdos/1955-12.pdf#page=6 https://users.renyi.hu/~p_erdos/1961-22.pdf#page=10 https://users.renyi.hu/~p_erdos/1977-27.pdf#page=8\n\n书目第 6、7 条与近期状态。Thomas F. Bloom 的索引是现代题面，明确纳入 k=0。Terence Tao 于 2025-09-29 的第 764 条帖子是带日期的开放状态证据及概率启发，open-as-of 角色与日期相符。2026-12-12 公开页显示零条证明主张和零篇证明阐释，公开数据库仍将 236 标为 open，形式化陈述标为 yes。2025 年 11 月的讨论更新涉及全素数指数例外，仍是独立范围。固定 Lean 上游本身有 sorry。所核证据中未见该精确小 o 猜想的完整书面解答或 Lean 解答。现有引文无需 written-proof 或 prior-solution 标注。https://www.erdosproblems.com/236 https://www.erdosproblems.com/forum/thread/236#post-764 https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml\n\n公式与冻结字节。用指定 KaTeX 0.19.1（JS 文件 SHA-256 8f4f4efac9e80863b0ef9946c004928ad3bd33bbbeabcc8531c605c82a1bb545）直接提取并严格渲染冻结 README 的英文题面 8 处、英文假设 3 处、中文题面 8 处、中文假设 4 处。HTML 和 MathML 均生成，额外检查了上标、≥、小写 o、log、箭头和无穷符号。两语言四个字段与同版管理详情逐字相同。六条 excerpt 和 lean_fragment 均为对应冻结文件中的连续原文。本审核未运行本机 Lean 或 Lake。",
+  "source_digest": "0cadc71647dc09b829444a3f68fa65cb5d8ad45c72f0dfe453ac12cb53c62648",
+  "target_id": "proposition"
+}

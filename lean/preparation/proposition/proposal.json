@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $n$, let $f(n)$ count the pairs $(p,k)$ with $p$ prime, $k\\ge 0$, and $n=p+2^k$.",
+      "id": "count-en",
+      "lean_fragment": "let f : ℕ → ℕ := fun n =>\n  ((List.range (Nat.log2 n + 1)).filter\n    (fun k => decide (Nat.Prime (n - 2 ^ k)))).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个自然数 $n$，令 $f(n)$ 为满足 $n=p+2^k$ 的数对 $(p,k)$ 的个数，其中 $p$ 为素数，$k\\ge 0$。",
+      "id": "count-zh",
+      "lean_fragment": "let f : ℕ → ℕ := fun n =>\n  ((List.range (Nat.log2 n + 1)).filter\n    (fun k => decide (Nat.Prime (n - 2 ^ k)))).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The variables $n,p,k$ are natural numbers. Include $k=0$, so the power $2^0=1$ is allowed.",
+      "id": "exponents-en",
+      "lean_fragment": "((List.range (Nat.log2 n + 1)).filter\n    (fun k => decide (Nat.Prime (n - 2 ^ k)))).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$n,p,k$ 均为自然数。允许 $k=0$，即允许使用 $2^0=1$。",
+      "id": "exponents-zh",
+      "lean_fragment": "((List.range (Nat.log2 n + 1)).filter\n    (fun k => decide (Nat.Prime (n - 2 ^ k)))).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that $f(n)=o(\\log n)$ as $n\\to\\infty$?",
+      "id": "limit-en",
+      "lean_fragment": "Asymptotics.IsLittleO Filter.atTop\n  (fun n : ℕ => (f n : ℝ))\n  (fun n : ℕ => Real.log (n : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "当 $n\\to\\infty$ 时，是否有 $f(n)=o(\\log n)$？",
+      "id": "limit-zh",
+      "lean_fragment": "Asymptotics.IsLittleO Filter.atTop\n  (fun n : ℕ => (f n : ℝ))\n  (fun n : ℕ => Real.log (n : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9168d267cd3fa99bf81c2e9019fa772b91a14220",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition counts representations by their exponent and states the little-o limit. A proof or disproof of this proposition answers the question.",
+      "credit": "Paul Erdős stated the conjecture in 1950 and proved an infinitely-often lower bound of order log log n, following Paul Turán’s question about unboundedness. Nikolai Romanoff established positive lower density for representable integers and a bounded average second moment. Formal Conjectures records a Lean statement of the conjecture.",
+      "motivation": "Counting the possible exponents gives a logarithmic upper bound. Erdős asked whether the fraction of that bound attained by the representation count tends to zero along all natural numbers, even though the count is unbounded.",
+      "statement": "For each natural number $n$, let $f(n)$ count the pairs $(p,k)$ with $p$ prime, $k\\ge 0$, and $n=p+2^k$. Is it true that $f(n)=o(\\log n)$ as $n\\to\\infty$?",
+      "title": "Erdős’s conjecture on the sublogarithmic count of prime-plus-power-of-two representations"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题按指数计数，并陈述小 o 极限。证明或否证该命题即可回答这个子问。",
+      "credit": "保罗·埃尔德什于 1950 年提出该猜想，并在保罗·图兰关于表示次数是否无界的提问之后，证明无穷多个整数的表示次数至少达到双重对数量级。尼古拉·罗曼诺夫证明可表示整数有正下密度，并证明表示次数的平均二阶矩有界。Formal Conjectures 收录了该猜想的 Lean 陈述。",
+      "motivation": "可用指数的个数给出表示次数的对数上界。埃尔德什已经证明表示次数无界，他进一步问，当自然数趋于无穷大时，表示次数与其对数之比是否趋于零。",
+      "statement": "对每个自然数 $n$，令 $f(n)$ 为满足 $n=p+2^k$ 的数对 $(p,k)$ 的个数，其中 $p$ 为素数，$k\\ge 0$。当 $n\\to\\infty$ 时，是否有 $f(n)=o(\\log n)$？",
+      "title": "埃尔德什关于素数加二的幂的表示次数低于对数量级的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-210853-F377-PrimePlusPowerOfTwoRepresentationsAreSublogarithmic",
+  "review_scope": {
+    "boundary_cases": "n=0、1、2 时 f(n)=0，n=3 时 f(n)=1，n=4 时 f(n)=2，后者分别来自 3+1 和 2+2。2^k=n 或 2^k>n 时，自然数差为 0。差为 1 时也被素性筛选排除。指数 0 使正指数计数至多增加 1，n=0、1 的对数值由最终性忽略。",
+    "correspondence": {
+      "conclusion": "任意实数 ε>0 都有自然数 N，使每个 n≥N 满足 f(n)≤ε ln n。可在阈值处额外取 N≥2，此时与 f(n)/ln n→0 等价。否证需有某个 ε>0，使每个阈值以后都有 n 满足 f(n)>ε ln n。",
+      "correspondence": "由 p≥2 得 2^k≤n−2，所以每个实际表示的指数都在 List.range (Nat.log2 n + 1) 中。任何通过筛选的自然数差都是至少为 2 的素数，故减法未截断并能还原 p+2^k=n。在自然数 atTop 上，IsLittleO 将实数值的计数函数与 Real.log 比较。任意固定底大于 1 的对数与自然对数相差正因子。",
+      "definitions": "对每个 n，令 f(n) 等于满足 p 为素数、k 为非负整数、p+2^k=n 的数对数目。每个指数唯一确定候选 p。List.range 无重复，Nat.Prime 识别满足条件的 p，列表长度给出完整计数。",
+      "hypotheses": "n、p、k 都取自然数，允许素数 2 和指数 0。p 为素数且 p+2^k=n 是单个数对的筛选条件。渐近命题覆盖每个充分大的 n，包含偶数、奇数和没有表示的 n。",
+      "reviewer": "site-review-UOVDOV7Hgj02yOgi4kx69MqMa7fi0_41cQYAEhxyTXA",
+      "scope": "只审核 #1101 的 1106-013，即 Erdős Problems 236。1950 年定理 1 的无界性及下界、定理 2 的平均矩界、式 (8) 的全素数及最大例外、一般序列的表示问题、可表示整数的密度和覆盖同余均是独立背景。https://www.erdosproblems.com/236",
+      "source_statement": "1950 年期刊版印刷页 113 定义 f(n) 为 2^k+p=n 的解数。印刷页 115 在定理 1 的证明后写道 “It can be conjectured that f(n) = o(log n). This if true is probably rather deep.” 1955 年讲义第 6 页明确重述比值趋于零。https://renyi.hu/~p_erdos/1950-07.pdf#page=4 https://users.renyi.hu/~p_erdos/1955-12.pdf#page=6"
+    },
+    "dependencies": "冻结目标只导入 Mathlib。静态核对了 List.range、Nat.log2、Nat.Prime、Filter.eventually_atTop、Asymptotics.isLittleO_iff 及 Real.log_pos 的语义。固定 Formal Conjectures 提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的 236.lean 经 Git blob 摘要核对，含相同的计数和 atTop 比较，声明体为 sorry。本次是来源与静态语义审核。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/236.lean#L32-L43",
+    "domains": "Lean 的 n 与 k 是 ℕ，候选 p 是 ℕ 上的 n−2^k。f(n) 本身为 ℕ，渐近比较时将 f(n) 和 n 嵌入 ℝ。Filter.atTop 的索引类型为 ℕ。",
+    "nonvacuity": "任意阈值之后都有自然数。指数集合可以为空于筛选结果，但存在实际表示，如 n=4。从 n≥2 起 ln n 严格为正。无穷多个 n 的双重对数下界和平均矩界都可与该逐点极限并存。",
+    "preparer": "site-publication-9168d267cd3fa99bf81c2e9019fa772b91a14220",
+    "reviewer": "site-review-UOVDOV7Hgj02yOgi4kx69MqMa7fi0_41cQYAEhxyTXA",
+    "source_sha256": "0cadc71647dc09b829444a3f68fa65cb5d8ad45c72f0dfe453ac12cb53c62648",
+    "target_digest": "79cf31be91de7ec8a9652a3eddc7f3940608c1709e3e1379df47c9867d494645"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Summa Brasiliensis Mathematicae, volume 2, fascicle 8 (1950), printed page 115, paragraph following the proof of Theorem 1. Definition on page 113. Erdős Problems number 236.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the sublogarithmic conjecture and proved the infinitely-often lower bound in Theorem 1, following Paul Turán’s unboundedness question. Nikolai Romanoff proved positive lower density for the representable integers and bounded the second moment of the representation count.",
+    "revision": "9168d267cd3fa99bf81c2e9019fa772b91a14220",
+    "sha256": "0cadc71647dc09b829444a3f68fa65cb5d8ad45c72f0dfe453ac12cb53c62648"
+  },
+  "source_digest": "0cadc71647dc09b829444a3f68fa65cb5d8ad45c72f0dfe453ac12cb53c62648",
+  "sources": {
+    "README.md": {
+      "sha256": "0cadc71647dc09b829444a3f68fa65cb5d8ad45c72f0dfe453ac12cb53c62648"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet f : ℕ → ℕ := fun n =>\n  ((List.range (Nat.log2 n + 1)).filter\n    (fun k => decide (Nat.Prime (n - 2 ^ k)))).length\nAsymptotics.IsLittleO Filter.atTop\n  (fun n : ℕ => (f n : ℝ))\n  (fun n : ℕ => Real.log (n : ℝ))\n)\n",
+    "state": "preparing",
+    "target_digest": "79cf31be91de7ec8a9652a3eddc7f3940608c1709e3e1379df47c9867d494645"
+  },
+  "target_id": "proposition"
+}
